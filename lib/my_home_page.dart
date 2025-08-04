@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movie_app/generated/l10n.dart';
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
@@ -10,6 +11,6 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Home Page')));
+    return Scaffold(body: Center(child: Text(S.current.hello)));
   }
 }

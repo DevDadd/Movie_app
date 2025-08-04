@@ -1,4 +1,6 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:movie_app/cubit/settings_cubit.dart';
 import 'package:movie_app/generated/l10n.dart';
 import 'package:movie_app/local/app_preferences.dart';
 import 'package:movie_app/my_home_page.dart';
@@ -7,18 +9,32 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppPreferences.init();
-  
-  runApp(const MyApp());
+  runApp(
+    BlocProvider(create: (context) => SettingsCubit(), child: const MyApp()),
+  );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<SettingsCubit>().getIsDarkMode();
+  }
+
+  Future<void> initData() async {}
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       theme:
-          AppPreferences.instance.isDarkMode
+          context.watch<SettingsCubit>().state.isDarkMode
               ? ThemeData.dark()
               : ThemeData.light(),
       locale: Locale('vi'),

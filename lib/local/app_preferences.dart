@@ -19,5 +19,9 @@ class AppPreferences {
 
   bool get isDarkMode => _prefs.getBool(Contains.isDarkMode) ?? false;
 
-  
+  static Future<void> setIsEnglish(bool isEnglish) async {
+    await _prefs.setBool(Contains.isEnglish, isEnglish);
+  }
+
+  bool get isEnglish => _prefs.getBool(Contains.isEnglish) ?? true;
 }

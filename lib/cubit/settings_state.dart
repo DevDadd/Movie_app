@@ -8,7 +8,7 @@ part 'settings_state.g.dart';
 class SettingsState extends Equatable {
   const SettingsState({
     this.isDarkMode = false,
-    this.locale = const Locale('vi'),
+    this.locale = const Locale('en'),
   });
   final bool isDarkMode;
   final Locale locale;

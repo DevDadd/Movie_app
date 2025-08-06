@@ -31,6 +31,17 @@ class _MyHomePageState extends State<MyHomePage> {
             },
             child: Text('data'),
           ),
+          SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () {
+              settingsCubit.setIsEnglish(
+                settingsCubit.state.locale.languageCode == 'en'
+                    ? Locale('vi')
+                    : Locale('en'),
+              );
+            },
+            child: Text('Change Language'),
+          ),
           Center(child: Text(S.current.hello)),
         ],
       ),

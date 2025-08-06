@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:movie_app/cubit/settings_cubit.dart';
+import 'package:movie_app/feature/home/home_page.dart';
 import 'package:movie_app/generated/l10n.dart';
 import 'package:movie_app/local/app_preferences.dart';
 import 'package:movie_app/my_home_page.dart';
@@ -26,6 +27,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     context.read<SettingsCubit>().getIsDarkMode();
+    context.read<SettingsCubit>().getIsEnglish();
   }
 
   Future<void> initData() async {}
@@ -37,7 +39,7 @@ class _MyAppState extends State<MyApp> {
           context.watch<SettingsCubit>().state.isDarkMode
               ? ThemeData.dark()
               : ThemeData.light(),
-      locale: Locale('vi'),
+      locale: context.watch<SettingsCubit>().state.locale,
       localizationsDelegates: [
         S.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -45,7 +47,7 @@ class _MyAppState extends State<MyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: S.delegate.supportedLocales,
-      home: MyHomePage(),
+      home: HomePage(),
     );
   }
 }

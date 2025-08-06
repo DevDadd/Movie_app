@@ -70,53 +70,57 @@ class _HomePageState extends State<HomePage> {
             return Column(
               children: [
                 const SizedBox(height: 12),
-                SizedBox(
-                  height: 180,
-                  child: PageView.builder(
-                    controller: controller,
-                    itemCount: state.moviesList?.items.length,
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder:
-                                  (context) => MovieDetailPage(
-                                    slug:
-                                        state.moviesList?.items[index].slug ??
-                                        '',
-                                  ),
-                            ),
-                          );
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.network(
-                              state.moviesList?.items[index].thumbUrl ?? '',
-                              fit: BoxFit.cover,
+                if (state.moviesList != null)
+                  SizedBox(
+                    height: 180,
+                    child: PageView.builder(
+                      controller: controller,
+                      itemCount: state.moviesList?.items.length,
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder:
+                                    (context) => MovieDetailPage(
+                                      slug:
+                                          state.moviesList?.items[index].slug ??
+                                          '',
+                                    ),
+                              ),
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(16),
+                              child: Image.network(
+                                state.moviesList?.items[index].thumbUrl ?? '',
+                                errorBuilder:
+                                    (context, error, stackTrace) =>
+                                        Center(child: Icon(Icons.error)),
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
-                ),
                 const SizedBox(height: 10),
-
-                SmoothPageIndicator(
-                  controller: controller,
-                  count: state.moviesList?.items.length ?? 1,
-                  effect: const WormEffect(
-                    activeDotColor: Colors.red,
-                    dotColor: Colors.grey,
-                    dotHeight: 8,
-                    dotWidth: 8,
-                    spacing: 6,
+                if (state.moviesList != null)
+                  SmoothPageIndicator(
+                    controller: controller,
+                    count: state.moviesList!.items.length,
+                    effect: const WormEffect(
+                      activeDotColor: Colors.red,
+                      dotColor: Colors.grey,
+                      dotHeight: 8,
+                      dotWidth: 8,
+                      spacing: 6,
+                    ),
                   ),
-                ),
                 const SizedBox(height: 20),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),

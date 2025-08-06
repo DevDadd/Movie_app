@@ -11,18 +11,16 @@ abstract class _$SettingsStateCWProxy {
 
   SettingsState locale(Locale locale);
 
-  /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SettingsState(...).copyWith.fieldName(value)`.
+  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SettingsState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
-  /// Example:
+  /// Usage
   /// ```dart
   /// SettingsState(...).copyWith(id: 12, name: "My name")
-  /// ```
+  /// ````
   SettingsState call({bool isDarkMode, Locale locale});
 }
 
-/// Callable proxy for `copyWith` functionality.
-/// Use as `instanceOfSettingsState.copyWith(...)` or call `instanceOfSettingsState.copyWith.fieldName(value)` for a single field.
+/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSettingsState.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSettingsState.copyWith.fieldName(...)`
 class _$SettingsStateCWProxyImpl implements _$SettingsStateCWProxy {
   const _$SettingsStateCWProxyImpl(this._value);
 
@@ -35,13 +33,12 @@ class _$SettingsStateCWProxyImpl implements _$SettingsStateCWProxy {
   SettingsState locale(Locale locale) => this(locale: locale);
 
   @override
-  /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `SettingsState(...).copyWith.fieldName(value)`.
+  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SettingsState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
-  /// Example:
+  /// Usage
   /// ```dart
   /// SettingsState(...).copyWith(id: 12, name: "My name")
-  /// ```
+  /// ````
   SettingsState call({
     Object? isDarkMode = const $CopyWithPlaceholder(),
     Object? locale = const $CopyWithPlaceholder(),
@@ -62,8 +59,7 @@ class _$SettingsStateCWProxyImpl implements _$SettingsStateCWProxy {
 }
 
 extension $SettingsStateCopyWith on SettingsState {
-  /// Returns a callable class used to build a new instance with modified fields.
-  /// Example: `instanceOfSettingsState.copyWith(...)` or `instanceOfSettingsState.copyWith.fieldName(...)`.
+  /// Returns a callable class that can be used as follows: `instanceOfSettingsState.copyWith(...)` or like so:`instanceOfSettingsState.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SettingsStateCWProxy get copyWith => _$SettingsStateCWProxyImpl(this);
 }

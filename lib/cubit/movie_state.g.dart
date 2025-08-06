@@ -1,0 +1,52 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'movie_state.dart';
+
+// **************************************************************************
+// CopyWithGenerator
+// **************************************************************************
+
+abstract class _$MovieStateCWProxy {
+  MovieState moviesList(MoviesList? moviesList);
+
+  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  ///
+  /// Usage
+  /// ```dart
+  /// MovieState(...).copyWith(id: 12, name: "My name")
+  /// ````
+  MovieState call({MoviesList? moviesList});
+}
+
+/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMovieState.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMovieState.copyWith.fieldName(...)`
+class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
+  const _$MovieStateCWProxyImpl(this._value);
+
+  final MovieState _value;
+
+  @override
+  MovieState moviesList(MoviesList? moviesList) => this(moviesList: moviesList);
+
+  @override
+  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  ///
+  /// Usage
+  /// ```dart
+  /// MovieState(...).copyWith(id: 12, name: "My name")
+  /// ````
+  MovieState call({Object? moviesList = const $CopyWithPlaceholder()}) {
+    return MovieState(
+      moviesList:
+          moviesList == const $CopyWithPlaceholder()
+              ? _value.moviesList
+              // ignore: cast_nullable_to_non_nullable
+              : moviesList as MoviesList?,
+    );
+  }
+}
+
+extension $MovieStateCopyWith on MovieState {
+  /// Returns a callable class that can be used as follows: `instanceOfMovieState.copyWith(...)` or like so:`instanceOfMovieState.copyWith.fieldName(...)`.
+  // ignore: library_private_types_in_public_api
+  _$MovieStateCWProxy get copyWith => _$MovieStateCWProxyImpl(this);
+}

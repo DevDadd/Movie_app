@@ -1,7 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/settings_cubit.dart';
-import 'package:movie_app/feature/home/home_page.dart';
+import 'package:movie_app/features/home/home_page.dart';
 import 'package:movie_app/generated/l10n.dart';
 import 'package:movie_app/local/app_preferences.dart';
 import 'package:movie_app/my_home_page.dart';
@@ -11,7 +12,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppPreferences.init();
   runApp(
-    BlocProvider(create: (context) => SettingsCubit(), child: const MyApp()),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => SettingsCubit()),
+        BlocProvider(create: (context) => MovieCubit()),
+      ],
+      child: const MyApp(),
+    ),
   );
 }
 
@@ -47,7 +54,7 @@ class _MyAppState extends State<MyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: S.delegate.supportedLocales,
-      home: HomePage(),
+      home: MyHomePage(),
     );
   }
 }

@@ -12,7 +12,6 @@ class SettingsState extends Equatable {
   });
   final bool isDarkMode;
   final Locale locale;
-
   @override
   List<Object> get props => [isDarkMode, locale];
 }

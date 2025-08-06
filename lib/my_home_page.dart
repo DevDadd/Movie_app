@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movie_app/features/home/home_page.dart';
+import 'package:movie_app/features/home/views/home_page.dart';
 import 'package:movie_app/features/settings/views/settings_page.dart';
 
 class MyHomePage extends StatefulWidget {

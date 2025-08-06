@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/settings_cubit.dart';
-import 'package:movie_app/features/home/home_page.dart';
+import 'package:movie_app/features/home/views/home_page.dart';
 import 'package:movie_app/generated/l10n.dart';
 import 'package:movie_app/local/app_preferences.dart';
 import 'package:movie_app/my_home_page.dart';

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/common/widget/content_widget.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
+import 'package:movie_app/features/home/views/movie_detail_page.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomePage extends StatefulWidget {
@@ -75,13 +76,28 @@ class _HomePageState extends State<HomePage> {
                     controller: controller,
                     itemCount: state.moviesList?.items.length,
                     itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(16),
-                          child: Image.network(
-                            state.moviesList?.items[index].thumbUrl ?? '',
-                            fit: BoxFit.cover,
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:
+                                  (context) => MovieDetailPage(
+                                    slug:
+                                        state.moviesList?.items[index].slug ??
+                                        '',
+                                  ),
+                            ),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: Image.network(
+                              state.moviesList?.items[index].thumbUrl ?? '',
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                       );
@@ -89,9 +105,10 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                 const SizedBox(height: 10),
+
                 SmoothPageIndicator(
                   controller: controller,
-                  count: state.moviesList?.items.length ?? 0,
+                  count: state.moviesList?.items.length ?? 1,
                   effect: const WormEffect(
                     activeDotColor: Colors.red,
                     dotColor: Colors.grey,

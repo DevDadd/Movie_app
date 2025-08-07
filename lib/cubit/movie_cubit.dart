@@ -1,8 +1,10 @@
 import 'package:bloc/bloc.dart';
+import 'package:dio/dio.dart';
 import 'package:logger/web.dart';
 import 'package:movie_app/core/contains.dart';
 import 'package:movie_app/cubit/movie_state.dart';
 import 'package:movie_app/local/app_preferences.dart';
+import 'package:movie_app/models/movie_theme.dart';
 import 'package:movie_app/services/movie_services.dart';
 
 class MovieCubit extends Cubit<MovieState> {
@@ -25,6 +27,18 @@ class MovieCubit extends Cubit<MovieState> {
         Contains.SINGLE_MOVIES,
       );
       emit(state.copyWith(moviedetail: response));
+      logger.i(response.data.items.toString());
+    } catch (e) {
+      logger.e(e);
+    }
+  }
+
+  Future<void> getMoviesSerie() async {
+    try {
+      final response = await MovieServices.getMoviesByTheme(
+        Contains.SERIES_MOVIES,
+      );
+      emit(state.copyWith(movieserie: response));
       logger.i(response.data.items.toString());
     } catch (e) {
       logger.e(e);

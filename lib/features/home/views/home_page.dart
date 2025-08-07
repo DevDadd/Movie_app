@@ -4,7 +4,6 @@ import 'package:movie_app/common/widget/content_widget.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
 import 'package:movie_app/features/home/views/movie_detail_page.dart';
-import 'package:movie_app/models/movie_theme.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomePage extends StatefulWidget {
@@ -24,6 +23,7 @@ class _HomePageState extends State<HomePage> {
     movieCubit = context.read();
     movieCubit.getMovies();
     movieCubit.getMoviesSingle();
+    movieCubit.getMoviesSerie();
   }
 
   @override
@@ -71,6 +71,7 @@ class _HomePageState extends State<HomePage> {
             return Column(
               children: [
                 const SizedBox(height: 12),
+
                 if (state.moviesList != null)
                   SizedBox(
                     height: 180,
@@ -109,7 +110,9 @@ class _HomePageState extends State<HomePage> {
                       },
                     ),
                   ),
+
                 const SizedBox(height: 10),
+
                 if (state.moviesList != null)
                   SmoothPageIndicator(
                     controller: controller,
@@ -122,7 +125,36 @@ class _HomePageState extends State<HomePage> {
                       spacing: 6,
                     ),
                   ),
+
                 const SizedBox(height: 20),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      children: [
+                        Text(
+                          "Movie",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(
+                          Icons.arrow_forward,
+                          color: Colors.white,
+                          size: 18,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
                 if (state.moviedetail != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -146,6 +178,49 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 const SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      children: [
+                        Text(
+                          "Serie Movie",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(
+                          Icons.arrow_forward,
+                          color: Colors.white,
+                          size: 18,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: 10),
+                if (state.movieserie != null)
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: state.movieserie!.data.items.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      mainAxisExtent: 15,
+                      crossAxisSpacing: 15,
+                      childAspectRatio: 0.6,
+                    ),
+                    itemBuilder:
+                        (context, index) => ContentWidget(
+                          title: state.movieserie!.data.items[index].name,
+                          imageurl:
+                              state.movieserie!.data.items[index].posterUrl,
+                        ),
+                  ),
               ],
             );
           },

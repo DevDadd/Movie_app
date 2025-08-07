@@ -11,13 +11,19 @@ abstract class _$MovieStateCWProxy {
 
   MovieState moviedetail(Moviedetail? moviedetail);
 
+  MovieState movieserie(Moviedetail? movieserie);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
   /// ```dart
   /// MovieState(...).copyWith(id: 12, name: "My name")
   /// ````
-  MovieState call({MoviesList? moviesList, Moviedetail? moviedetail});
+  MovieState call({
+    MoviesList? moviesList,
+    Moviedetail? moviedetail,
+    Moviedetail? movieserie,
+  });
 }
 
 /// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMovieState.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMovieState.copyWith.fieldName(...)`
@@ -34,6 +40,10 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
       this(moviedetail: moviedetail);
 
   @override
+  MovieState movieserie(Moviedetail? movieserie) =>
+      this(movieserie: movieserie);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -43,6 +53,7 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
   MovieState call({
     Object? moviesList = const $CopyWithPlaceholder(),
     Object? moviedetail = const $CopyWithPlaceholder(),
+    Object? movieserie = const $CopyWithPlaceholder(),
   }) {
     return MovieState(
       moviesList:
@@ -55,6 +66,11 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
               ? _value.moviedetail
               // ignore: cast_nullable_to_non_nullable
               : moviedetail as Moviedetail?,
+      movieserie:
+          movieserie == const $CopyWithPlaceholder()
+              ? _value.movieserie
+              // ignore: cast_nullable_to_non_nullable
+              : movieserie as Moviedetail?,
     );
   }
 }

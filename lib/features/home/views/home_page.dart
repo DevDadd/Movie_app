@@ -4,6 +4,7 @@ import 'package:movie_app/common/widget/content_widget.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
 import 'package:movie_app/features/home/views/movie_detail_page.dart';
+import 'package:movie_app/models/movie_theme.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomePage extends StatefulWidget {
@@ -22,6 +23,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     movieCubit = context.read();
     movieCubit.getMovies();
+    movieCubit.getMoviesSingle();
   }
 
   @override
@@ -63,7 +65,6 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-
       body: SingleChildScrollView(
         child: BlocBuilder<MovieCubit, MovieState>(
           builder: (context, state) {
@@ -99,7 +100,7 @@ class _HomePageState extends State<HomePage> {
                                 state.moviesList?.items[index].thumbUrl ?? '',
                                 errorBuilder:
                                     (context, error, stackTrace) =>
-                                        Center(child: Icon(Icons.error)),
+                                        const Center(child: Icon(Icons.error)),
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -122,23 +123,28 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 12,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 15,
-                          crossAxisSpacing: 15,
-                          childAspectRatio: 0.6,
-                        ),
-                    itemBuilder:
-                        (context, index) => ContentWidget(title: "Random"),
+                if (state.moviedetail != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: state.moviedetail!.data.items.length,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            mainAxisSpacing: 15,
+                            crossAxisSpacing: 15,
+                            childAspectRatio: 0.6,
+                          ),
+                      itemBuilder:
+                          (context, index) => ContentWidget(
+                            imageurl:
+                                state.moviedetail!.data.items[index].posterUrl,
+                            title: state.moviedetail!.data.items[index].name,
+                          ),
+                    ),
                   ),
-                ),
                 const SizedBox(height: 20),
               ],
             );

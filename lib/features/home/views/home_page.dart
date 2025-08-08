@@ -85,8 +85,8 @@ class _HomePageState extends State<HomePage> {
                               MaterialPageRoute(
                                 builder:
                                     (context) => MovieDetailPage(
-                                      slug:
-                                          state.moviesList?.items[index].slug ??
+                                      name:
+                                          state.moviesList?.items[index].name ??
                                           '',
                                     ),
                               ),

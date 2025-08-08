@@ -161,7 +161,7 @@ class _HomePageState extends State<HomePage> {
                     child: GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: state.moviedetail!.data.items.length,
+                      itemCount: state.moviedetail?.data?.items?.length ?? 0,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
@@ -172,8 +172,15 @@ class _HomePageState extends State<HomePage> {
                       itemBuilder:
                           (context, index) => ContentWidget(
                             imageurl:
-                                state.moviedetail!.data.items[index].posterUrl,
-                            title: state.moviedetail!.data.items[index].name,
+                                state
+                                    .moviedetail!
+                                    .data!
+                                    .items![index]
+                                    .posterUrl ??
+                                '',
+                            title:
+                                state.moviedetail!.data!.items![index].name ??
+                                '',
                           ),
                     ),
                   ),
@@ -207,7 +214,7 @@ class _HomePageState extends State<HomePage> {
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: state.movieserie!.data.items.length,
+                    itemCount: state.movieserie?.data?.items?.length ?? 0,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
                       mainAxisExtent: 15,
@@ -216,9 +223,11 @@ class _HomePageState extends State<HomePage> {
                     ),
                     itemBuilder:
                         (context, index) => ContentWidget(
-                          title: state.movieserie!.data.items[index].name,
+                          title:
+                              state.movieserie!.data!.items![index].name ?? '',
                           imageurl:
-                              state.movieserie!.data.items[index].posterUrl,
+                              state.movieserie!.data!.items![index].posterUrl ??
+                              '',
                         ),
                   ),
               ],

@@ -27,10 +27,10 @@ class MovieServices {
     }
   }
 
-  static Future<Moviedetail> getMoviesByTheme(String endpoint) async {
+  static Future<MovieData> getMoviesByTheme(String endpoint) async {
     try {
       final response = await dio.get(endpoint);
-      return Moviedetail.fromJson(response.data);
+      return MovieData.fromJson(response.data);
     } catch (e) {
       logger.e(e);
       throw Exception("Error Occured");

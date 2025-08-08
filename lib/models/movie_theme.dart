@@ -43,15 +43,21 @@ class Data {
 class Item {
   Created? created;
   Created? modified;
+  @JsonKey(name: '_id')
   String? id;
   String? name;
   String? slug;
+  @JsonKey(name: 'origin_name')
   String? originName;
+  @JsonKey(name: 'poster_url')
   String? posterUrl;
+  @JsonKey(name: 'thumb_url')
   String? thumbUrl;
+  @JsonKey(name: 'sub_docquyen')
   bool? subDocquyen;
   bool? chieurap;
   String? time;
+  @JsonKey(name: 'episode_current')
   String? episodeCurrent;
   int? year;
   List<Category>? category;
@@ -105,6 +111,7 @@ class Created {
 
 @JsonSerializable()
 class Params {
+  @JsonKey(name: 'type_slug')
   String? typeSlug;
   List<String>? filterCategory;
   List<String>? filterCountry;

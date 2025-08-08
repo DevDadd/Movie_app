@@ -54,16 +54,16 @@ Item _$ItemFromJson(Map<String, dynamic> json) => Item(
       json['modified'] == null
           ? null
           : Created.fromJson(json['modified'] as Map<String, dynamic>),
-  id: json['id'] as String?,
+  id: json['_id'] as String?,
   name: json['name'] as String?,
   slug: json['slug'] as String?,
-  originName: json['originName'] as String?,
-  posterUrl: json['posterUrl'] as String?,
-  thumbUrl: json['thumbUrl'] as String?,
-  subDocquyen: json['subDocquyen'] as bool?,
+  originName: json['origin_name'] as String?,
+  posterUrl: json['poster_url'] as String?,
+  thumbUrl: json['thumb_url'] as String?,
+  subDocquyen: json['sub_docquyen'] as bool?,
   chieurap: json['chieurap'] as bool?,
   time: json['time'] as String?,
-  episodeCurrent: json['episodeCurrent'] as String?,
+  episodeCurrent: json['episode_current'] as String?,
   year: (json['year'] as num?)?.toInt(),
   category:
       (json['category'] as List<dynamic>?)
@@ -78,16 +78,16 @@ Item _$ItemFromJson(Map<String, dynamic> json) => Item(
 Map<String, dynamic> _$ItemToJson(Item instance) => <String, dynamic>{
   'created': instance.created,
   'modified': instance.modified,
-  'id': instance.id,
+  '_id': instance.id,
   'name': instance.name,
   'slug': instance.slug,
-  'originName': instance.originName,
-  'posterUrl': instance.posterUrl,
-  'thumbUrl': instance.thumbUrl,
-  'subDocquyen': instance.subDocquyen,
+  'origin_name': instance.originName,
+  'poster_url': instance.posterUrl,
+  'thumb_url': instance.thumbUrl,
+  'sub_docquyen': instance.subDocquyen,
   'chieurap': instance.chieurap,
   'time': instance.time,
-  'episodeCurrent': instance.episodeCurrent,
+  'episode_current': instance.episodeCurrent,
   'year': instance.year,
   'category': instance.category,
   'country': instance.country,
@@ -114,7 +114,7 @@ Map<String, dynamic> _$CreatedToJson(Created instance) => <String, dynamic>{
 };
 
 Params _$ParamsFromJson(Map<String, dynamic> json) => Params(
-  typeSlug: json['typeSlug'] as String?,
+  typeSlug: json['type_slug'] as String?,
   filterCategory:
       (json['filterCategory'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -132,7 +132,7 @@ Params _$ParamsFromJson(Map<String, dynamic> json) => Params(
 );
 
 Map<String, dynamic> _$ParamsToJson(Params instance) => <String, dynamic>{
-  'typeSlug': instance.typeSlug,
+  'type_slug': instance.typeSlug,
   'filterCategory': instance.filterCategory,
   'filterCountry': instance.filterCountry,
   'filterYear': instance.filterYear,

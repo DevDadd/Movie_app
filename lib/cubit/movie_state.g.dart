@@ -9,9 +9,9 @@ part of 'movie_state.dart';
 abstract class _$MovieStateCWProxy {
   MovieState moviesList(MoviesList? moviesList);
 
-  MovieState moviedetail(InvalidType moviedetail);
+  MovieState moviedetail(MovieData? moviedetail);
 
-  MovieState movieserie(InvalidType movieserie);
+  MovieState movieserie(MovieData? movieserie);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -21,8 +21,8 @@ abstract class _$MovieStateCWProxy {
   /// ````
   MovieState call({
     MoviesList? moviesList,
-    InvalidType moviedetail,
-    InvalidType movieserie,
+    MovieData? moviedetail,
+    MovieData? movieserie,
   });
 }
 
@@ -36,11 +36,11 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
   MovieState moviesList(MoviesList? moviesList) => this(moviesList: moviesList);
 
   @override
-  MovieState moviedetail(InvalidType moviedetail) =>
+  MovieState moviedetail(MovieData? moviedetail) =>
       this(moviedetail: moviedetail);
 
   @override
-  MovieState movieserie(InvalidType movieserie) => this(movieserie: movieserie);
+  MovieState movieserie(MovieData? movieserie) => this(movieserie: movieserie);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -64,12 +64,12 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
           moviedetail == const $CopyWithPlaceholder()
               ? _value.moviedetail
               // ignore: cast_nullable_to_non_nullable
-              : moviedetail as InvalidType,
+              : moviedetail as MovieData?,
       movieserie:
           movieserie == const $CopyWithPlaceholder()
               ? _value.movieserie
               // ignore: cast_nullable_to_non_nullable
-              : movieserie as InvalidType,
+              : movieserie as MovieData?,
     );
   }
 }

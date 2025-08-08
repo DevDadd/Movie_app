@@ -8,8 +8,8 @@ part 'movie_state.g.dart';
 class MovieState extends Equatable {
   const MovieState({this.moviesList, this.moviedetail, this.movieserie});
   final MoviesList? moviesList;
-  final Moviedetail? moviedetail;
-  final Moviedetail? movieserie;
+  final MovieData? moviedetail;
+  final MovieData? movieserie;
   @override
   List<Object?> get props => [moviesList, moviedetail, movieserie];
 }

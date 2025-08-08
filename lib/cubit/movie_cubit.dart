@@ -37,7 +37,6 @@ class MovieCubit extends Cubit<MovieState> {
         Contains.SERIES_MOVIES,
       );
       emit(state.copyWith(movieserie: response));
-      logger.i(response.data.items.toString());
     } catch (e) {
       logger.e(e);
     }

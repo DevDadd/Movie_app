@@ -42,7 +42,7 @@ class MovieCubit extends Cubit<MovieState> {
     }
   }
 
-  Future<void> getMoviesEpisode(String slug) async {
+  Future<void> getMoviesByDetail(String slug) async {
     try {
       final response = await MovieServices.getMoviesByDetail(slug);
       emit(state.copyWith(movieEpisode: response));

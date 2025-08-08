@@ -86,7 +86,7 @@ class _HomePageState extends State<HomePage> {
                                 builder:
                                     (context) => MovieDetailPage(
                                       name:
-                                          state.moviesList?.items[index].name ??
+                                          state.moviesList?.items[index].slug ??
                                           '',
                                     ),
                               ),

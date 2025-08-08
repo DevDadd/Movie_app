@@ -45,6 +45,8 @@ dependencies:
   logger: ^2.6.1
   copy_with_extension_gen: ^6.0.1
   copy_with_extension: ^6.0.1
+  video_player: ^2.10.0
+  chewie: ^1.12.1
 
 dev_dependencies:
   flutter_test:

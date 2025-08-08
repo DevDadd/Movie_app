@@ -5,18 +5,12 @@ part 'movie_episode.g.dart';
 
 @JsonSerializable()
 class MovieEpisode {
-  bool status;
-  String msg;
-  Movie movie;
-  List<Episode> episodes;
+  bool? status;
+  String? msg;
+  Movie? movie;
+  List<Episode>? episodes;
 
-  MovieEpisode({
-    required this.status,
-    required this.msg,
-    required this.movie,
-    required this.episodes,
-  });
-
+  MovieEpisode({this.status, this.msg, this.movie, this.episodes});
   factory MovieEpisode.fromJson(Map<String, dynamic> json) =>
       _$MovieEpisodeFromJson(json);
 
@@ -26,13 +20,11 @@ class MovieEpisode {
 @JsonSerializable()
 class Episode {
   @JsonKey(name: 'server_name')
-  String serverName;
-
+  String? serverName;
   @JsonKey(name: 'server_data')
-  List<ServerDatum> serverData;
+  List<ServerDatum>? serverData;
 
-  Episode({required this.serverName, required this.serverData});
-
+  Episode({this.serverName, this.serverData});
   factory Episode.fromJson(Map<String, dynamic> json) =>
       _$EpisodeFromJson(json);
 
@@ -41,22 +33,20 @@ class Episode {
 
 @JsonSerializable()
 class ServerDatum {
-  String name;
-  String slug;
-  String filename;
-
+  String? name;
+  String? slug;
+  String? filename;
   @JsonKey(name: 'link_embed')
-  String linkEmbed;
-
+  String? linkEmbed;
   @JsonKey(name: 'link_m3u8')
-  String linkM3U8;
+  String? linkM3U8;
 
   ServerDatum({
-    required this.name,
-    required this.slug,
-    required this.filename,
-    required this.linkEmbed,
-    required this.linkM3U8,
+    this.name,
+    this.slug,
+    this.filename,
+    this.linkEmbed,
+    this.linkM3U8,
   });
 
   factory ServerDatum.fromJson(Map<String, dynamic> json) =>
@@ -67,80 +57,91 @@ class ServerDatum {
 
 @JsonSerializable()
 class Movie {
-  @JsonKey(name: '_id')
-  String id;
-  String name;
-  String slug;
-
-  @JsonKey(name: 'origin_name')
-  String originName;
-
-  String content;
-  String type;
-  String status;
-
-  @JsonKey(name: 'poster_url')
-  String posterUrl;
-
-  @JsonKey(name: 'thumb_url')
-  String thumbUrl;
-
-  @JsonKey(name: 'is_copyright')
-  bool isCopyright;
-
-  @JsonKey(name: 'sub_docquyen')
-  bool subDocquyen;
-
-  bool chieurap;
-
-  @JsonKey(name: 'trailer_url')
-  String trailerUrl;
-
-  String time;
-
-  @JsonKey(name: 'episode_current')
-  String episodeCurrent;
-
-  @JsonKey(name: 'episode_totle')
-  String episodeTotal;
-
-  String quality;
-  String lang;
-  String notify;
-  String showtimes;
-  int year;
-  int view;
-  List<String> actor;
-  List<String> director;
+  Created? created;
+  Created? modified;
+  String? id;
+  String? name;
+  String? slug;
+  String? originName;
+  String? content;
+  String? type;
+  String? status;
+  String? posterUrl;
+  String? thumbUrl;
+  bool? isCopyright;
+  bool? subDocquyen;
+  bool? chieurap;
+  String? trailerUrl;
+  String? time;
+  String? episodeCurrent;
+  String? episodeTotal;
+  String? quality;
+  String? lang;
+  String? notify;
+  String? showtimes;
+  int? year;
+  int? view;
+  List<String>? actor;
+  List<String>? director;
+  List<dynamic>? category;
+  List<Country>? country;
 
   Movie({
-    required this.id,
-    required this.name,
-    required this.slug,
-    required this.originName,
-    required this.content,
-    required this.type,
-    required this.status,
-    required this.posterUrl,
-    required this.thumbUrl,
-    required this.isCopyright,
-    required this.subDocquyen,
-    required this.chieurap,
-    required this.trailerUrl,
-    required this.time,
-    required this.episodeCurrent,
-    required this.episodeTotal,
-    required this.quality,
-    required this.lang,
-    required this.notify,
-    required this.showtimes,
-    required this.year,
-    required this.view,
-    required this.actor,
-    required this.director,
+    this.created,
+    this.modified,
+    this.id,
+    this.name,
+    this.slug,
+    this.originName,
+    this.content,
+    this.type,
+    this.status,
+    this.posterUrl,
+    this.thumbUrl,
+    this.isCopyright,
+    this.subDocquyen,
+    this.chieurap,
+    this.trailerUrl,
+    this.time,
+    this.episodeCurrent,
+    this.episodeTotal,
+    this.quality,
+    this.lang,
+    this.notify,
+    this.showtimes,
+    this.year,
+    this.view,
+    this.actor,
+    this.director,
+    this.category,
+    this.country,
   });
-
   factory Movie.fromJson(Map<String, dynamic> json) => _$MovieFromJson(json);
 
   Map<String, dynamic> toJson() => _$MovieToJson(this);
+}
+
+@JsonSerializable()
+class Country {
+  String? id;
+  String? name;
+  String? slug;
+
+  Country({this.id, this.name, this.slug});
+  factory Country.fromJson(Map<String, dynamic> json) =>
+      _$CountryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CountryToJson(this);
+}
+
+@JsonSerializable()
+class Created {
+  DateTime? time;
+
+  Created({this.time});
+
+  factory Created.fromJson(Map<String, dynamic> json) =>
+      _$CreatedFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreatedToJson(this);
 }

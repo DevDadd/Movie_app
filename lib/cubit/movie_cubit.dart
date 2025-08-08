@@ -15,7 +15,6 @@ class MovieCubit extends Cubit<MovieState> {
     try {
       final response = await MovieServices.getMovies();
       emit(state.copyWith(moviesList: response));
-      logger.i(response.items.toString());
     } catch (e) {
       logger.e(e);
     }
@@ -27,7 +26,6 @@ class MovieCubit extends Cubit<MovieState> {
         Contains.SINGLE_MOVIES,
       );
       emit(state.copyWith(moviedetail: response));
-      logger.i(response.data.items.toString());
     } catch (e) {
       logger.e(e);
     }

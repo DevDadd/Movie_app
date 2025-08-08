@@ -22,8 +22,6 @@ class ContentWidget extends StatelessWidget {
           height: size.height * 0.2,
           width: size.width * 0.5,
           child: Container(
-            height: size.height * 0.2,
-            width: size.width * 2,
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: NetworkImage(fullUrl),
@@ -34,7 +32,7 @@ class ContentWidget extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
         Text(
           title,
           style: const TextStyle(color: Colors.white),

@@ -20,7 +20,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    movieCubit = context.read();
+    movieCubit = context.read<MovieCubit>();
     movieCubit.getMovies();
     movieCubit.getMoviesSingle();
     movieCubit.getMoviesSerie();
@@ -50,8 +50,8 @@ class _HomePageState extends State<HomePage> {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Row(
-            children: [
-              const Expanded(
+            children: const [
+              Expanded(
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -60,7 +60,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
-              const Icon(Icons.search, color: Colors.white, size: 20),
+              Icon(Icons.search, color: Colors.white, size: 20),
             ],
           ),
         ),
@@ -68,38 +68,43 @@ class _HomePageState extends State<HomePage> {
       body: SingleChildScrollView(
         child: BlocBuilder<MovieCubit, MovieState>(
           builder: (context, state) {
+            final moviesList = state.moviesList?.items ?? [];
+            final movieDetailItems = state.moviedetail?.data?.items ?? [];
+            final movieSerieItems = state.movieserie?.data?.items ?? [];
+
             return Column(
               children: [
                 const SizedBox(height: 12),
-                if (state.moviesList != null)
+
+                // Banner Slider
+                if (moviesList.isNotEmpty)
                   SizedBox(
                     height: 180,
                     child: PageView.builder(
                       controller: controller,
-                      itemCount: state.moviesList?.items.length,
+                      itemCount: moviesList.length,
                       itemBuilder: (context, index) {
+                        final movie = moviesList[index];
                         return GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder:
-                                    (context) => MovieDetailPage(
-                                      name:
-                                          state.moviesList?.items[index].slug ??
-                                          '',
-                                    ),
-                              ),
-                            );
+                            final slug = movie.slug ?? '';
+                            if (slug.isNotEmpty) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => MovieDetailPage(name: slug),
+                                ),
+                              );
+                            }
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(16),
                               child: Image.network(
-                                state.moviesList?.items[index].thumbUrl ?? '',
+                                movie.thumbUrl ?? '',
                                 errorBuilder:
-                                    (context, error, stackTrace) =>
+                                    (_, __, ___) =>
                                         const Center(child: Icon(Icons.error)),
                                 fit: BoxFit.cover,
                               ),
@@ -112,10 +117,10 @@ class _HomePageState extends State<HomePage> {
 
                 const SizedBox(height: 10),
 
-                if (state.moviesList != null)
+                if (moviesList.isNotEmpty)
                   SmoothPageIndicator(
                     controller: controller,
-                    count: state.moviesList!.items.length,
+                    count: moviesList.length,
                     effect: const WormEffect(
                       activeDotColor: Colors.red,
                       dotColor: Colors.grey,
@@ -127,40 +132,17 @@ class _HomePageState extends State<HomePage> {
 
                 const SizedBox(height: 20),
 
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      children: [
-                        Text(
-                          "Movie",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(width: 8),
-                        Icon(
-                          Icons.arrow_forward,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                _buildSectionTitle("Movie"),
 
                 const SizedBox(height: 10),
 
-                if (state.moviedetail != null)
+                if (movieDetailItems.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: state.moviedetail?.data?.items?.length ?? 0,
+                      itemCount: 9,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
@@ -168,54 +150,42 @@ class _HomePageState extends State<HomePage> {
                             crossAxisSpacing: 15,
                             childAspectRatio: 0.6,
                           ),
-                      itemBuilder:
-                          (context, index) => ContentWidget(
-                            imageurl:
-                                state
-                                    .moviedetail!
-                                    .data!
-                                    .items![index]
-                                    .posterUrl ??
-                                '',
-                            title:
-                                state.moviedetail!.data!.items![index].name ??
-                                '',
+                      itemBuilder: (context, index) {
+                        final movie = movieDetailItems[index];
+                        return GestureDetector(
+                          onTap: () {
+                            final slug = movie.slug ?? '';
+                            if (slug.isNotEmpty) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => MovieDetailPage(name: slug),
+                                ),
+                              );
+                            }
+                          },
+                          child: ContentWidget(
+                            imageurl: movie.posterUrl ?? '',
+                            title: movie.name ?? '',
                           ),
+                        );
+                      },
                     ),
                   ),
+
                 const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      children: [
-                        Text(
-                          "Series Movie",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(width: 8),
-                        Icon(
-                          Icons.arrow_forward,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(height: 10),
-                if (state.movieserie != null)
+
+                _buildSectionTitle("Series Movie"),
+
+                const SizedBox(height: 10),
+
+                if (movieSerieItems.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: state.movieserie?.data?.items?.length ?? 0,
+                      itemCount: 9,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
@@ -223,24 +193,55 @@ class _HomePageState extends State<HomePage> {
                             crossAxisSpacing: 15,
                             childAspectRatio: 0.6,
                           ),
-                      itemBuilder:
-                          (context, index) => ContentWidget(
-                            title:
-                                state.movieserie!.data!.items![index].name ??
-                                '',
-                            imageurl:
-                                state
-                                    .movieserie!
-                                    .data!
-                                    .items![index]
-                                    .posterUrl ??
-                                '',
+                      itemBuilder: (context, index) {
+                        final movie = movieSerieItems[index];
+                        return GestureDetector(
+                          onTap: () {
+                            final slug = movie.slug ?? '';
+                            if (slug.isNotEmpty) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (context) => MovieDetailPage(name: slug),
+                                ),
+                              );
+                            }
+                          },
+                          child: ContentWidget(
+                            title: movie.name ?? '',
+                            imageurl: movie.posterUrl ?? '',
                           ),
+                        );
+                      },
                     ),
                   ),
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Row(
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Icon(Icons.arrow_forward, color: Colors.white, size: 18),
+          ],
         ),
       ),
     );

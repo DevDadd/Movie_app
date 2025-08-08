@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:logger/web.dart';
 import 'package:movie_app/core/contains.dart';
-import 'package:movie_app/local/app_preferences.dart';
+import 'package:movie_app/models/movie_episode.dart';
 import 'package:movie_app/models/movie_list.dart';
 import 'package:movie_app/models/movie_theme.dart';
 
@@ -34,6 +34,16 @@ class MovieServices {
     } catch (e) {
       logger.e(e);
       throw Exception("Error Occured");
+    }
+  }
+
+  static Future<MovieEpisode> getMoviesByDetail(String slug) async {
+    try {
+      final response = await dio.get('/phim/$slug');
+      return MovieEpisode.fromJson(response.data);
+    } catch (e) {
+      logger.e(e);
+      throw Exception("Get Detailed Occured");
     }
   }
 }

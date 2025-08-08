@@ -8,4 +8,5 @@ class Contains {
   static const String SERIES_MOVIES = '/v1/api/danh-sach/phim-bo';
   static const String CARTOON = '/v1/api/danh-sach/hoat-hinh';
   static const String MOVIES_SEARCH = '/v1/api/tim-kiem';
+  static const String MOVIES_DETAIL = '/phim';
 }

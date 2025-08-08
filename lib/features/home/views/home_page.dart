@@ -191,7 +191,7 @@ class _HomePageState extends State<HomePage> {
                     child: Row(
                       children: [
                         Text(
-                          "Serie Movie",
+                          "Series Movie",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 20,

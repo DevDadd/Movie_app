@@ -15,6 +15,8 @@ abstract class _$MovieStateCWProxy {
 
   MovieState movieEpisode(MovieEpisode? movieEpisode);
 
+  MovieState movieSearch(MovieSearch? movieSearch);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -26,6 +28,7 @@ abstract class _$MovieStateCWProxy {
     MovieData? moviedetail,
     MovieData? movieserie,
     MovieEpisode? movieEpisode,
+    MovieSearch? movieSearch,
   });
 }
 
@@ -50,6 +53,10 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
       this(movieEpisode: movieEpisode);
 
   @override
+  MovieState movieSearch(MovieSearch? movieSearch) =>
+      this(movieSearch: movieSearch);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -61,6 +68,7 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
     Object? moviedetail = const $CopyWithPlaceholder(),
     Object? movieserie = const $CopyWithPlaceholder(),
     Object? movieEpisode = const $CopyWithPlaceholder(),
+    Object? movieSearch = const $CopyWithPlaceholder(),
   }) {
     return MovieState(
       moviesList:
@@ -83,6 +91,11 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
               ? _value.movieEpisode
               // ignore: cast_nullable_to_non_nullable
               : movieEpisode as MovieEpisode?,
+      movieSearch:
+          movieSearch == const $CopyWithPlaceholder()
+              ? _value.movieSearch
+              // ignore: cast_nullable_to_non_nullable
+              : movieSearch as MovieSearch?,
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:movie_app/common/widget/content_widget.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
 import 'package:movie_app/features/home/views/movie_detail_page.dart';
+import 'package:movie_app/features/home/views/search_page.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomePage extends StatefulWidget {
@@ -42,26 +43,34 @@ class _HomePageState extends State<HomePage> {
           padding: const EdgeInsets.all(8.0),
           child: Image.asset('assets/images/logo.png'),
         ),
-        title: Container(
-          height: MediaQuery.of(context).size.height * 0.05,
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.white),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Row(
-            children: const [
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Search...",
-                    style: TextStyle(color: Colors.white, fontSize: 15),
+        title: GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => SearchPage()),
+            );
+          },
+          child: Container(
+            height: MediaQuery.of(context).size.height * 0.05,
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.white),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: const [
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "Search...",
+                      style: TextStyle(color: Colors.white, fontSize: 15),
+                    ),
                   ),
                 ),
-              ),
-              Icon(Icons.search, color: Colors.white, size: 20),
-            ],
+                Icon(Icons.search, color: Colors.white, size: 20),
+              ],
+            ),
           ),
         ),
       ),
@@ -75,8 +84,6 @@ class _HomePageState extends State<HomePage> {
             return Column(
               children: [
                 const SizedBox(height: 12),
-
-                // Banner Slider
                 if (moviesList.isNotEmpty)
                   SizedBox(
                     height: 180,

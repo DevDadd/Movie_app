@@ -3,6 +3,7 @@ import 'package:logger/web.dart';
 import 'package:movie_app/core/contains.dart';
 import 'package:movie_app/models/movie_episode.dart';
 import 'package:movie_app/models/movie_list.dart';
+import 'package:movie_app/models/movie_search.dart';
 import 'package:movie_app/models/movie_theme.dart';
 
 class MovieServices {
@@ -44,6 +45,19 @@ class MovieServices {
     } catch (e) {
       logger.e(e);
       throw Exception("Get Detailed Occured");
+    }
+  }
+
+  static Future<MovieSearch> getMoviesBySearch(String keyword) async {
+    try {
+      final response = await dio.get(
+        '/v1/api/tim-kiem',
+        queryParameters: {'keyword': keyword},
+      );
+      return MovieSearch.fromJson(response.data);
+    } catch (e) {
+      logger.e(e);
+      throw Exception("Searched Failed");
     }
   }
 }

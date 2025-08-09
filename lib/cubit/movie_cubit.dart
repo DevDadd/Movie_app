@@ -1,10 +1,7 @@
 import 'package:bloc/bloc.dart';
-import 'package:dio/dio.dart';
 import 'package:logger/web.dart';
 import 'package:movie_app/core/contains.dart';
 import 'package:movie_app/cubit/movie_state.dart';
-import 'package:movie_app/local/app_preferences.dart';
-import 'package:movie_app/models/movie_theme.dart';
 import 'package:movie_app/services/movie_services.dart';
 
 class MovieCubit extends Cubit<MovieState> {
@@ -46,6 +43,15 @@ class MovieCubit extends Cubit<MovieState> {
     try {
       final response = await MovieServices.getMoviesByDetail(slug);
       emit(state.copyWith(movieEpisode: response));
+    } catch (e) {
+      logger.e(e);
+    }
+  }
+
+  Future<void> getMoviesBySearch(String keyword) async {
+    try {
+      final response = await MovieServices.getMoviesBySearch(keyword);
+      emit(state.copyWith(movieSearch: response));
     } catch (e) {
       logger.e(e);
     }

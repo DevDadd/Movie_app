@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/common/widget/content_widget.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
+import 'package:movie_app/features/home/views/movie_detail_page.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -95,9 +96,21 @@ class _SearchPageState extends State<SearchPage> {
               itemCount: items.length,
               itemBuilder: (context, index) {
                 final movie = items[index];
-                return ContentWidget(
-                  title: movie.name ?? " ",
-                  imageurl: movie.thumbUrl ?? " ",
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) =>
+                                MovieDetailPage(name: movie.slug ?? " "),
+                      ),
+                    );
+                  },
+                  child: ContentWidget(
+                    title: movie.name ?? " ",
+                    imageurl: movie.thumbUrl ?? " ",
+                  ),
                 );
               },
             );

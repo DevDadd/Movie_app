@@ -17,6 +17,10 @@ abstract class _$MovieStateCWProxy {
 
   MovieState movieSearch(MovieSearch? movieSearch);
 
+  MovieState iconsList(List<IconData> iconsList);
+
+  MovieState title(List<String> title);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -29,6 +33,8 @@ abstract class _$MovieStateCWProxy {
     MovieData? movieserie,
     MovieEpisode? movieEpisode,
     MovieSearch? movieSearch,
+    List<IconData> iconsList,
+    List<String> title,
   });
 }
 
@@ -57,6 +63,12 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
       this(movieSearch: movieSearch);
 
   @override
+  MovieState iconsList(List<IconData> iconsList) => this(iconsList: iconsList);
+
+  @override
+  MovieState title(List<String> title) => this(title: title);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -69,6 +81,8 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
     Object? movieserie = const $CopyWithPlaceholder(),
     Object? movieEpisode = const $CopyWithPlaceholder(),
     Object? movieSearch = const $CopyWithPlaceholder(),
+    Object? iconsList = const $CopyWithPlaceholder(),
+    Object? title = const $CopyWithPlaceholder(),
   }) {
     return MovieState(
       moviesList:
@@ -96,6 +110,16 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
               ? _value.movieSearch
               // ignore: cast_nullable_to_non_nullable
               : movieSearch as MovieSearch?,
+      iconsList:
+          iconsList == const $CopyWithPlaceholder()
+              ? _value.iconsList
+              // ignore: cast_nullable_to_non_nullable
+              : iconsList as List<IconData>,
+      title:
+          title == const $CopyWithPlaceholder()
+              ? _value.title
+              // ignore: cast_nullable_to_non_nullable
+              : title as List<String>,
     );
   }
 }

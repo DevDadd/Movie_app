@@ -4,6 +4,8 @@ import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
 import 'package:movie_app/cubit/settings_cubit.dart';
 import 'package:movie_app/cubit/settings_state.dart';
+import 'package:movie_app/cubit/user_cubit.dart';
+import 'package:movie_app/cubit/user_state.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -23,29 +25,31 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 72, 75, 92),
-        title: const Center(
-          child: Text('Settings Page', style: TextStyle(color: Colors.white)),
-        ),
-      ),
       backgroundColor: const Color.fromARGB(255, 61, 60, 60),
-      body: BlocBuilder<SettingsCubit, SettingsState>(
+      body: BlocBuilder<UserCubit, UserState>(
         builder: (context, state) {
-          return DropdownButton<bool>(
-            value: state.isDarkMode,
-            dropdownColor: Colors.grey[850],
-            style: const TextStyle(color: Colors.white),
-            items: const [
-              DropdownMenuItem(value: false, child: Text("Light")),
-              DropdownMenuItem(value: true, child: Text("Dark")),
-            ],
-            onChanged: (value) {
-              if (value != null) {
-                context.read<SettingsCubit>().setIsDarkMode(value);
-                print(state.isDarkMode);
-              }
-            },
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (state.users != null && state.users!.avatarUrl.isNotEmpty)
+                  CircleAvatar(
+                    radius: 40,
+                    backgroundImage: NetworkImage(state.users!.avatarUrl),
+                  )
+                else
+                  const CircleAvatar(
+                    radius: 40,
+                    child: Icon(Icons.person, size: 40),
+                  ),
+                SizedBox(height: 20),
+                Text(
+                  state.users!.name,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
           );
         },
       ),

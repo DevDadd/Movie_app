@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/web.dart';
+import 'package:movie_app/cubit/user_cubit.dart';
 import 'package:movie_app/features/home/views/home_page.dart';
+import 'package:movie_app/models/user.dart';
 
 class GoogleLoginPage extends StatelessWidget {
   const GoogleLoginPage({super.key});
@@ -19,6 +22,11 @@ class GoogleLoginPage extends StatelessWidget {
               final GoogleSignInAccount? user = await googleSignIn.signIn();
               googleSignIn.signOut();
               if (user != null) {
+                final usermodel = UserModel(
+                  name: user.displayName ?? "",
+                  avatarUrl: user.photoUrl ?? "",
+                );
+                context.read<UserCubit>().setUser(usermodel);
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => HomePage()),

@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:logger/web.dart';
+import 'package:movie_app/features/home/views/home_page.dart';
+
+class GoogleLoginPage extends StatelessWidget {
+  const GoogleLoginPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    var logger = Logger();
+
+    return Scaffold(
+      body: Center(
+        child: TextButton(
+          onPressed: () async {
+            final GoogleSignIn googleSignIn = GoogleSignIn();
+            try {
+              final GoogleSignInAccount? user = await googleSignIn.signIn();
+              googleSignIn.signOut();
+              if (user != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomePage()),
+                );
+              } else {
+                print("Signed In Failed");
+              }
+            } catch (e) {
+              logger.e(e);
+            }
+          },
+          child: Text("Login"),
+        ),
+      ),
+    );
+  }
+}

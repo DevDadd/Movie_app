@@ -88,20 +88,6 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
       body: IndexedStack(index: _selectedIndex, children: pages),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        backgroundColor: const Color.fromARGB(255, 72, 75, 92),
-        selectedItemColor: Colors.red,
-        unselectedItemColor: Colors.white,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
-          ),
-        ],
-      ),
     );
   }
 
@@ -126,6 +112,7 @@ class _HomePageState extends State<HomePage> {
                       final movie = moviesList[index];
                       return GestureDetector(
                         onTap: () {
+                          movieCubit.addHistory(moviesList[index]);
                           final slug = movie.slug ?? '';
                           if (slug.isNotEmpty) {
                             Navigator.push(

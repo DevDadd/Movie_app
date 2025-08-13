@@ -5,6 +5,7 @@ import 'package:logger/web.dart';
 import 'package:movie_app/cubit/user_cubit.dart';
 import 'package:movie_app/features/home/views/home_page.dart';
 import 'package:movie_app/models/user.dart';
+import 'package:movie_app/my_home_page.dart';
 
 class GoogleLoginPage extends StatelessWidget {
   const GoogleLoginPage({super.key});
@@ -29,7 +30,7 @@ class GoogleLoginPage extends StatelessWidget {
                 context.read<UserCubit>().setUser(usermodel);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
+                  MaterialPageRoute(builder: (context) => MyHomePage()),
                 );
               } else {
                 print("Signed In Failed");

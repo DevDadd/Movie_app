@@ -21,6 +21,8 @@ abstract class _$MovieStateCWProxy {
 
   MovieState title(List<String> title);
 
+  MovieState history(List<Item> history);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -35,6 +37,7 @@ abstract class _$MovieStateCWProxy {
     MovieSearch? movieSearch,
     List<IconData> iconsList,
     List<String> title,
+    List<Item> history,
   });
 }
 
@@ -69,6 +72,9 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
   MovieState title(List<String> title) => this(title: title);
 
   @override
+  MovieState history(List<Item> history) => this(history: history);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MovieState(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -83,6 +89,7 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
     Object? movieSearch = const $CopyWithPlaceholder(),
     Object? iconsList = const $CopyWithPlaceholder(),
     Object? title = const $CopyWithPlaceholder(),
+    Object? history = const $CopyWithPlaceholder(),
   }) {
     return MovieState(
       moviesList:
@@ -120,6 +127,11 @@ class _$MovieStateCWProxyImpl implements _$MovieStateCWProxy {
               ? _value.title
               // ignore: cast_nullable_to_non_nullable
               : title as List<String>,
+      history:
+          history == const $CopyWithPlaceholder()
+              ? _value.history
+              // ignore: cast_nullable_to_non_nullable
+              : history as List<Item>,
     );
   }
 }
@@ -129,3 +141,49 @@ extension $MovieStateCopyWith on MovieState {
   // ignore: library_private_types_in_public_api
   _$MovieStateCWProxy get copyWith => _$MovieStateCWProxyImpl(this);
 }
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+MovieState _$MovieStateFromJson(Map<String, dynamic> json) => MovieState(
+  moviesList:
+      json['moviesList'] == null
+          ? null
+          : MoviesList.fromJson(json['moviesList'] as Map<String, dynamic>),
+  moviedetail:
+      json['moviedetail'] == null
+          ? null
+          : MovieData.fromJson(json['moviedetail'] as Map<String, dynamic>),
+  movieserie:
+      json['movieserie'] == null
+          ? null
+          : MovieData.fromJson(json['movieserie'] as Map<String, dynamic>),
+  movieEpisode:
+      json['movieEpisode'] == null
+          ? null
+          : MovieEpisode.fromJson(json['movieEpisode'] as Map<String, dynamic>),
+  movieSearch:
+      json['movieSearch'] == null
+          ? null
+          : MovieSearch.fromJson(json['movieSearch'] as Map<String, dynamic>),
+  title:
+      (json['title'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const ["Theme", "Language"],
+  history:
+      (json['history'] as List<dynamic>?)
+          ?.map((e) => Item.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$MovieStateToJson(MovieState instance) =>
+    <String, dynamic>{
+      'moviesList': instance.moviesList,
+      'moviedetail': instance.moviedetail,
+      'movieserie': instance.movieserie,
+      'movieEpisode': instance.movieEpisode,
+      'movieSearch': instance.movieSearch,
+      'title': instance.title,
+      'history': instance.history,
+    };

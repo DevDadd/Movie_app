@@ -21,6 +21,7 @@ class MovieData {
 class Data {
   String? titlePage;
   List<Item>? items;
+
   Params? params;
   String? typeList;
   String? appDomainFrontend;

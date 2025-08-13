@@ -1,19 +1,32 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/settings_cubit.dart';
 import 'package:movie_app/cubit/user_cubit.dart';
 import 'package:movie_app/features/home/views/google_login_page.dart';
+import 'package:movie_app/features/home/views/history_page.dart';
+import 'package:movie_app/features/home/views/home_page.dart';
 import 'package:movie_app/firebase_options.dart';
 import 'package:movie_app/generated/l10n.dart';
 import 'package:movie_app/local/app_preferences.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:movie_app/my_home_page.dart';
+import 'package:path_provider/path_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  HydratedBloc.storage = await HydratedStorage.build(
+    storageDirectory:
+        kIsWeb
+            ? HydratedStorageDirectory.web
+            : HydratedStorageDirectory((await getTemporaryDirectory()).path),
+  );
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await AppPreferences.init();
+
   runApp(
     MultiBlocProvider(
       providers: [

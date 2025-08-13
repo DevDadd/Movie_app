@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:movie_app/models/movie_theme.dart';
 
 part 'movie_search.g.dart';
 
@@ -37,42 +38,4 @@ class Data {
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 
   Map<String, dynamic> toJson() => _$DataToJson(this);
-}
-
-@JsonSerializable()
-class Item {
-  @JsonKey(name: '_id')
-  String? id;
-  String? name;
-  String? slug;
-  @JsonKey(name: 'origin_name')
-  String? originName;
-  @JsonKey(name: 'poster_url')
-  String? posterUrl;
-  @JsonKey(name: 'thumb_url')
-  String? thumbUrl;
-  @JsonKey(name: 'sub_docquyen')
-  bool? subDocquyen;
-  bool? chieurap;
-  String? time;
-  @JsonKey(name: 'episode_current')
-  String? episodeCurrent;
-  int? year;
-
-  Item({
-    this.id,
-    this.name,
-    this.slug,
-    this.originName,
-    this.posterUrl,
-    this.thumbUrl,
-    this.subDocquyen,
-    this.chieurap,
-    this.time,
-    this.episodeCurrent,
-    this.year,
-  });
-  factory Item.fromJson(Map<String, dynamic> json) => _$ItemFromJson(json);
-
-  Map<String, dynamic> toJson() => _$ItemToJson(this);
 }

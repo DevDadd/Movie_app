@@ -1,10 +1,14 @@
+import 'dart:ffi';
+
 import 'package:bloc/bloc.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:logger/web.dart';
 import 'package:movie_app/core/contains.dart';
 import 'package:movie_app/cubit/movie_state.dart';
+import 'package:movie_app/models/movie_theme.dart';
 import 'package:movie_app/services/movie_services.dart';
 
-class MovieCubit extends Cubit<MovieState> {
+class MovieCubit extends HydratedCubit<MovieState> {
   MovieCubit() : super(MovieState());
   final Logger logger = Logger();
 
@@ -54,6 +58,30 @@ class MovieCubit extends Cubit<MovieState> {
       emit(state.copyWith(movieSearch: response));
     } catch (e) {
       logger.e(e);
+    }
+  }
+
+  void addHistory(Item item) {
+    emit(state.copyWith(history: [...state.history, item]));
+  }
+
+  @override
+  MovieState? fromJson(Map<String, dynamic> json) {
+    // TODO: implement fromJson
+    try {
+      return MovieState.fromJson(json);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Map<String, dynamic>? toJson(MovieState state) {
+    // TODO: implement toJson
+    try {
+      return state.toJson();
+    } catch (_) {
+      return null;
     }
   }
 }

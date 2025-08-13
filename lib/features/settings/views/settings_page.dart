@@ -36,7 +36,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 if (state.users != null && state.users!.avatarUrl.isNotEmpty)
                   CircleAvatar(
                     radius: 40,
-                    backgroundImage: NetworkImage(state.users!.avatarUrl),
+                    backgroundImage: NetworkImage(state.users?.avatarUrl ?? ""),
                   )
                 else
                   const CircleAvatar(
@@ -45,7 +45,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                 SizedBox(height: 20),
                 Text(
-                  state.users!.name,
+                  state.users?.name ?? " ",
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],

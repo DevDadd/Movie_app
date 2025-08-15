@@ -181,6 +181,7 @@ class _HomePageState extends State<HomePage> {
                       return GestureDetector(
                         onTap: () {
                           final slug = movie.slug ?? '';
+                          movieCubit.addHistory(movieDetailItems[index]);
                           if (slug.isNotEmpty) {
                             Navigator.push(
                               context,
@@ -223,6 +224,7 @@ class _HomePageState extends State<HomePage> {
                       final movie = movieSerieItems[index];
                       return GestureDetector(
                         onTap: () {
+                          movieCubit.addHistory(movieSerieItems[index]);
                           final slug = movie.slug ?? '';
                           if (slug.isNotEmpty) {
                             Navigator.push(

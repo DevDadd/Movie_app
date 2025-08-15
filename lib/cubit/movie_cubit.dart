@@ -65,6 +65,10 @@ class MovieCubit extends HydratedCubit<MovieState> {
     emit(state.copyWith(history: [...state.history, item]));
   }
 
+  List<Item> getHistory() {
+    return List<Item>.from(state.history);
+  }
+
   @override
   MovieState? fromJson(Map<String, dynamic> json) {
     // TODO: implement fromJson

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:movie_app/common/widget/content_widget.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
 import 'package:movie_app/features/home/views/movie_detail_page.dart';
 import 'package:movie_app/features/home/views/search_page.dart';
 import 'package:movie_app/features/settings/views/settings_page.dart';
+import 'package:movie_app/router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomePage extends StatefulWidget {
@@ -115,11 +117,9 @@ class _HomePageState extends State<HomePage> {
                           movieCubit.addHistory(moviesList[index]);
                           final slug = movie.slug ?? '';
                           if (slug.isNotEmpty) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => MovieDetailPage(name: slug),
-                              ),
+                            context.push(
+                              AppRouteConstant.movieDetailPage,
+                              extra: slug,
                             );
                           }
                         },

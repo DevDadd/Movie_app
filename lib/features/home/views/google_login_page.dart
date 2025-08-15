@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/web.dart';
 import 'package:movie_app/cubit/user_cubit.dart';
 import 'package:movie_app/features/home/views/home_page.dart';
 import 'package:movie_app/models/user.dart';
 import 'package:movie_app/my_home_page.dart';
+import 'package:movie_app/router/go_router.dart';
 
 class GoogleLoginPage extends StatelessWidget {
   const GoogleLoginPage({super.key});
@@ -28,10 +30,7 @@ class GoogleLoginPage extends StatelessWidget {
                   avatarUrl: user.photoUrl ?? "",
                 );
                 context.read<UserCubit>().setUser(usermodel);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => MyHomePage()),
-                );
+                context.push(AppRouteConstant.myHomePage);
               } else {
                 print("Signed In Failed");
               }

@@ -6,6 +6,7 @@ import 'package:movie_app/cubit/user_cubit.dart';
 import 'package:movie_app/di.dart';
 import 'package:movie_app/features/home/views/google_login_page.dart';
 import 'package:movie_app/features/home/views/movie_detail_page.dart';
+import 'package:movie_app/features/home/views/search_page.dart';
 import 'package:movie_app/my_home_page.dart';
 
 class AppRouteConstant {
@@ -59,6 +60,13 @@ class AppRoutes {
               name: state.extra is String ? state.extra as String : " ",
             ),
           );
+        },
+      ),
+      GoRoute(
+        path: AppRouteConstant.searchPage,
+        builder: (BuildContext context, GoRouterState state) {
+          final MovieCubit movieCubit = getIt.get();
+          return BlocProvider.value(value: movieCubit, child: SearchPage());
         },
       ),
     ],

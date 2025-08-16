@@ -60,10 +60,7 @@ class _HomePageState extends State<HomePage> {
         ),
         title: GestureDetector(
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const SearchPage()),
-            );
+            context.push(AppRouteConstant.searchPage);
           },
           child: Container(
             height: MediaQuery.of(context).size.height * 0.05,
@@ -183,11 +180,9 @@ class _HomePageState extends State<HomePage> {
                           final slug = movie.slug ?? '';
                           movieCubit.addHistory(movieDetailItems[index]);
                           if (slug.isNotEmpty) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => MovieDetailPage(name: slug),
-                              ),
+                            context.push(
+                              AppRouteConstant.movieDetailPage,
+                              extra: slug,
                             );
                           }
                         },
@@ -227,11 +222,9 @@ class _HomePageState extends State<HomePage> {
                           movieCubit.addHistory(movieSerieItems[index]);
                           final slug = movie.slug ?? '';
                           if (slug.isNotEmpty) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => MovieDetailPage(name: slug),
-                              ),
+                            context.push(
+                              AppRouteConstant.movieDetailPage,
+                              extra: slug,
                             );
                           }
                         },

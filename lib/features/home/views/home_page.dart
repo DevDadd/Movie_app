@@ -45,10 +45,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      _buildHomeContent(),
-      const SettingsPage(), // Đã xóa SearchPage ở đây
-    ];
+    final pages = [_buildHomeContent()];
 
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 61, 60, 60),

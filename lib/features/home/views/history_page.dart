@@ -19,6 +19,7 @@ class _HistoryPageState extends State<HistoryPage> {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 61, 60, 60),
       appBar: AppBar(
+        centerTitle: true,
         title: Text("History Page", style: TextStyle(color: Colors.white)),
         backgroundColor: const Color.fromARGB(255, 72, 75, 92),
       ),

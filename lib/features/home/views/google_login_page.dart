@@ -158,7 +158,7 @@ class _GoogleLoginPageState extends State<GoogleLoginPage> {
                         );
                         context.read<UserCubit>().setUser(userModel);
                         if (context.mounted) {
-                          context.push(AppRouteConstant.myHomePage);
+                          context.go(AppRouteConstant.myHomePage);
                         }
                       } else {
                         logger.w("Sign In Failed");

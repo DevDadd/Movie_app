@@ -12,7 +12,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int indexSelected = 0;
+  int indexSelected = 1;
   List<Widget> pages = [
     HistoryPageProvider(),
     HomePageProvider(),
@@ -22,7 +22,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   void initState() {
     super.initState();
-    indexSelected = widget.index ?? 0;
+    indexSelected = widget.index ?? 1;
   }
 
   @override
@@ -30,6 +30,7 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       body: pages[indexSelected],
       bottomNavigationBar: BottomNavigationBar(
+        currentIndex: indexSelected,
         backgroundColor: Colors.indigo,
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white70,

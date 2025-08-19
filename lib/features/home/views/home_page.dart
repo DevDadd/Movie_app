@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:movie_app/common/widget/content_widget.dart';
 import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/movie_state.dart';
+import 'package:movie_app/di.dart';
 import 'package:movie_app/features/home/views/movie_detail_page.dart';
 import 'package:movie_app/features/home/views/search_page.dart';
 import 'package:movie_app/features/settings/views/settings_page.dart';
@@ -19,13 +20,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final PageController controller = PageController();
-  late MovieCubit movieCubit;
-  int _selectedIndex = 0;
+  MovieCubit movieCubit = getIt.get();
 
   @override
   void initState() {
     super.initState();
-    movieCubit = context.read<MovieCubit>();
     movieCubit.getMovies();
     movieCubit.getMoviesSingle();
     movieCubit.getMoviesSerie();
@@ -37,16 +36,8 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    final pages = [_buildHomeContent()];
-
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 61, 60, 60),
       appBar: AppBar(
@@ -83,7 +74,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-      body: IndexedStack(index: _selectedIndex, children: pages),
+      body: _buildHomeContent(),
     );
   }
 

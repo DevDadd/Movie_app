@@ -7,8 +7,8 @@ part 'settings_state.g.dart';
 @CopyWith()
 class SettingsState extends Equatable {
   const SettingsState({
-    this.isDarkMode = false,
-    this.locale = const Locale('en'),
+    this.isDarkMode = true,
+    this.locale = const Locale('vi'),
   });
   final bool isDarkMode;
   final Locale locale;

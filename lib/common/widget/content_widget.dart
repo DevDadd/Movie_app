@@ -17,16 +17,17 @@ class ContentWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
-          child: Container(
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: NetworkImage(fullUrl,
-                
-                ),
-                fit: BoxFit.cover,
-              ),
-
-              borderRadius: BorderRadius.circular(10),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.network(
+              fullUrl,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress != null) {
+                  return Center(child: CircularProgressIndicator());
+                } else {
+                  return child;
+                }
+              },
             ),
           ),
         ),

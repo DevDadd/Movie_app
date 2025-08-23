@@ -3,18 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:movie_app/cubit/movie_cubit.dart';
 import 'package:movie_app/cubit/settings_cubit.dart';
-import 'package:movie_app/cubit/user_cubit.dart';
 import 'package:movie_app/di.dart';
-import 'package:movie_app/features/home/views/google_login_page.dart';
-import 'package:movie_app/features/home/views/history_page.dart';
-import 'package:movie_app/features/home/views/home_page.dart';
 import 'package:movie_app/firebase_options.dart';
 import 'package:movie_app/generated/l10n.dart';
 import 'package:movie_app/local/app_preferences.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:movie_app/my_home_page.dart';
 import 'package:movie_app/router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -56,6 +50,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    print(settingsCubit.getIsEnglish);
     return MaterialApp.router(
       routerConfig: AppRoutes().router,
       theme:

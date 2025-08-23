@@ -8,8 +8,6 @@ class ContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Size size = MediaQuery.of(context).size;
-
     final fullUrl =
         imageurl.startsWith("http")
             ? imageurl
@@ -18,26 +16,22 @@ class ContentWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(
-          height: size.height * 0.2,
-          width: size.width * 0.5,
+        Expanded(
           child: Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: NetworkImage(fullUrl),
+                image: NetworkImage(fullUrl,
+                
+                ),
                 fit: BoxFit.cover,
               ),
-              color: Colors.blue,
+
               borderRadius: BorderRadius.circular(10),
             ),
           ),
         ),
         const SizedBox(height: 6),
-        Text(
-          title,
-          style: const TextStyle(color: Colors.white),
-          overflow: TextOverflow.ellipsis,
-        ),
+        Text(title, overflow: TextOverflow.ellipsis),
       ],
     );
   }

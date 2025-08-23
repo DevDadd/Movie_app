@@ -53,11 +53,15 @@ class _MyAppState extends State<MyApp> {
     print(settingsCubit.getIsEnglish);
     return MaterialApp.router(
       routerConfig: AppRoutes().router,
-      theme:
+      // theme:
+      //     context.watch<SettingsCubit>().state.isDarkMode
+      //         ? ThemeData.dark()
+      //         : ThemeData.light(),
+      // locale: context.watch<SettingsCubit>().state.locale,
+      themeMode:
           context.watch<SettingsCubit>().state.isDarkMode
-              ? ThemeData.dark()
-              : ThemeData.light(),
-      locale: context.watch<SettingsCubit>().state.locale,
+              ? ThemeMode.dark
+              : ThemeMode.light,
       localizationsDelegates: [
         S.delegate,
         GlobalMaterialLocalizations.delegate,

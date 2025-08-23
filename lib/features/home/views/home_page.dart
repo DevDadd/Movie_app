@@ -38,8 +38,10 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 61, 60, 60),
+      // backgroundColor:
+      //     isDarkMode ? Colors.red : const Color.fromARGB(255, 61, 60, 60),
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 72, 75, 92),
         leading: Padding(
@@ -241,13 +243,13 @@ class _HomePageState extends State<HomePage> {
             Text(
               title,
               style: const TextStyle(
-                color: Colors.white,
+                // color: Colors.white,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(width: 8),
-            const Icon(Icons.arrow_forward, color: Colors.white, size: 18),
+            const Icon(Icons.arrow_forward, size: 18),
           ],
         ),
       ),

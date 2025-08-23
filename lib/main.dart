@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:movie_app/core/firebase_services/firebase_services.dart';
 import 'package:movie_app/cubit/settings_cubit.dart';
 import 'package:movie_app/di.dart';
 import 'package:movie_app/firebase_options.dart';
@@ -23,6 +24,7 @@ void main() async {
   );
   setup();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await FirebaseServices.initNotifications();
   await AppPreferences.init();
 
   runApp(
@@ -50,14 +52,8 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    print(settingsCubit.getIsEnglish);
     return MaterialApp.router(
       routerConfig: AppRoutes().router,
-      // theme:
-      //     context.watch<SettingsCubit>().state.isDarkMode
-      //         ? ThemeData.dark()
-      //         : ThemeData.light(),
-      // locale: context.watch<SettingsCubit>().state.locale,
       themeMode:
           context.watch<SettingsCubit>().state.isDarkMode
               ? ThemeMode.dark

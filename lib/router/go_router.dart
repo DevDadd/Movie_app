@@ -33,7 +33,7 @@ class AppRoutes {
   AppRoutes._internal();
 
   GoRouter router = GoRouter(
-    initialLocation: AppRouteConstant.initial,
+    initialLocation: AppRouteConstant.myHomePage,
     navigatorKey: AppRouteConstant.navigatorKey,
     routes: <RouteBase>[
       GoRoute(

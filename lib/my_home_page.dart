@@ -1,7 +1,12 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:logger/web.dart';
+import 'package:movie_app/di.dart';
 import 'package:movie_app/features/home/views/history_page_provider.dart';
 import 'package:movie_app/features/home/views/home_page_provider.dart';
 import 'package:movie_app/features/home/views/setting_page_provider.dart';
+import 'package:movie_app/router/go_router.dart';
 
 class MyHomePage extends StatefulWidget {
   MyHomePage({super.key, this.index = 1});
@@ -18,11 +23,26 @@ class _MyHomePageState extends State<MyHomePage> {
     HomePageProvider(),
     SettingPageProvider(),
   ];
+  final Logger logger = getIt.get();
 
   @override
   void initState() {
     super.initState();
     indexSelected = widget.index ?? 1;
+
+    // Kiểm tra nếu app được mở từ thông báo
+    FirebaseMessaging.instance.getInitialMessage().then((message) {
+   
+      if (message?.data['type'] == 'watchAMovie' &&
+          message?.data['slug'] != null) {
+        logger.i('đã có dữ liêuj');
+        final String slug = message?.data['slug'];
+        logger.i(slug);
+        context.push(AppRouteConstant.movieDetailPage, extra: slug);
+        return;
+      }
+
+    });
   }
 
   @override

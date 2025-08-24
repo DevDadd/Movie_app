@@ -23,7 +23,6 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 61, 60, 60),
       body: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (context, settingsState) {
           return BlocBuilder<UserCubit, UserState>(
@@ -52,20 +51,21 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Dropdown đổi theme
-                    DropdownButton<bool>(
-                      value: settingsState.isDarkMode,
-                      items: const [
-                        DropdownMenuItem(value: true, child: Text("Light")),
-                        DropdownMenuItem(value: false, child: Text("Dark")),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Change Theme"),
+                        SizedBox(width: 10),
+                        Switch(
+                          inactiveThumbColor: Colors.black,
+                          activeColor: Colors.orange,
+                          value: settingsState.isDarkMode,
+                          onChanged: (value) {
+                            context.read<SettingsCubit>().setIsDarkMode(value);
+                          },
+                        ),
                       ],
-                      onChanged: (value) {
-                        if (value != null) {
-                          context.read<SettingsCubit>().setIsDarkMode(value);
-                        }
-                      },
                     ),
-
                     const SizedBox(height: 20),
 
                     // Dropdown đổi ngôn ngữ

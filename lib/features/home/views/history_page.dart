@@ -17,7 +17,6 @@ class _HistoryPageState extends State<HistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 61, 60, 60),
       appBar: AppBar(
         centerTitle: true,
         title: Text("History Page", style: TextStyle(color: Colors.white)),

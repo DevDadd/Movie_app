@@ -39,7 +39,6 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 61, 60, 60),
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 72, 75, 92),
         leading: Padding(

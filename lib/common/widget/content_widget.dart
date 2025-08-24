@@ -33,11 +33,7 @@ class ContentWidget extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        Text(
-          title,
-          style: const TextStyle(color: Colors.white),
-          overflow: TextOverflow.ellipsis,
-        ),
+        Text(title, overflow: TextOverflow.ellipsis),
       ],
     );
   }

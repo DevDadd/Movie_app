@@ -40,11 +40,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-<<<<<<< HEAD
-=======
       // backgroundColor:
       //     isDarkMode ? Colors.red : const Color.fromARGB(255, 61, 60, 60),
->>>>>>> dceec6599c45c688acadf22d20d9c23f8e54c812
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 72, 75, 92),
         leading: Padding(
